@@ -704,16 +704,16 @@ const COLORS = {
 };
 
 const RESIDENT_ROTATIONS = {
-  Cory:    {"2026-07":"Joints","2026-08":"Joints","2026-09":"Foot & Ankle","2026-10":"Foot & Ankle","2026-11":"SAMMC-Trauma","2026-12":"SAMMC-Trauma","2027-01":"Sports","2027-02":"Sports","2027-03":"SAMMC-Trauma","2027-04":"SAMMC-Trauma","2027-05":"Peds BAMC","2027-06":"Peds BAMC"},
-  Chase:   {"2026-07":"Foot & Ankle","2026-08":"Foot & Ankle","2026-09":"SAMMC-Trauma","2026-10":"SAMMC-Trauma","2026-11":"Sports","2026-12":"Sports","2027-01":"SAMMC-Trauma","2027-02":"SAMMC-Trauma","2027-03":"Peds BAMC","2027-04":"Peds BAMC","2027-05":"Joints","2027-06":"Joints"},
-  Annie:   {"2026-07":"Sports","2026-08":"Sports","2026-09":"SAMMC-Trauma","2026-10":"SAMMC-Trauma","2026-11":"Foot & Ankle","2026-12":"Foot & Ankle","2027-01":"Peds BAMC","2027-02":"Peds BAMC","2027-03":"Joints","2027-04":"Joints","2027-05":"SAMMC-Trauma","2027-06":"SAMMC-Trauma"},
-  Cole:    {"2026-07":"SAMMC-Trauma","2026-08":"SAMMC-Trauma","2026-09":"Sports","2026-10":"Sports","2026-11":"Peds BAMC","2026-12":"Peds BAMC","2027-01":"Joints","2027-02":"Joints","2027-03":"SAMMC-Trauma","2027-04":"SAMMC-Trauma","2027-05":"Foot & Ankle","2027-06":"Foot & Ankle"},
-  Natalia: {"2026-07":"Peds BAMC","2026-08":"Peds BAMC","2026-09":"Joints","2026-10":"Joints","2026-11":"SAMMC-Trauma","2026-12":"SAMMC-Trauma","2027-01":"Foot & Ankle","2027-02":"Foot & Ankle","2027-03":"Sports","2027-04":"Sports","2027-05":"SAMMC-Trauma","2027-06":"SAMMC-Trauma"},
-  Megan:   {"2026-07":"SAMMC-Trauma","2026-08":"SAMMC-Trauma","2026-09":"Peds BAMC","2026-10":"Peds BAMC","2026-11":"Joints","2026-12":"Joints","2027-01":"SAMMC-Trauma","2027-02":"SAMMC-Trauma","2027-03":"Foot & Ankle","2027-04":"Foot & Ankle","2027-05":"Sports","2027-06":"Sports"},
+  Cory:    {"2026-07":"Tumor","2026-08":"Tumor","2026-09":"Foot & Ankle","2026-10":"Foot & Ankle","2026-11":"SAMMC-Trauma","2026-12":"SAMMC-Trauma","2027-01":"Sports","2027-02":"Sports","2027-03":"SAMMC-Trauma","2027-04":"SAMMC-Trauma","2027-05":"Peds BAMC","2027-06":"Peds BAMC"},
+  Chase:   {"2026-07":"Foot & Ankle","2026-08":"Foot & Ankle","2026-09":"SAMMC-Trauma","2026-10":"SAMMC-Trauma","2026-11":"Sports","2026-12":"Sports","2027-01":"SAMMC-Trauma","2027-02":"SAMMC-Trauma","2027-03":"Peds BAMC","2027-04":"Peds BAMC","2027-05":"Tumor","2027-06":"Tumor"},
+  Annie:   {"2026-07":"Sports","2026-08":"Sports","2026-09":"SAMMC-Trauma","2026-10":"SAMMC-Trauma","2026-11":"Foot & Ankle","2026-12":"Foot & Ankle","2027-01":"Peds BAMC","2027-02":"Peds BAMC","2027-03":"Tumor","2027-04":"Tumor","2027-05":"SAMMC-Trauma","2027-06":"SAMMC-Trauma"},
+  Cole:    {"2026-07":"SAMMC-Trauma","2026-08":"SAMMC-Trauma","2026-09":"Sports","2026-10":"Sports","2026-11":"Peds BAMC","2026-12":"Peds BAMC","2027-01":"Tumor","2027-02":"Tumor","2027-03":"SAMMC-Trauma","2027-04":"SAMMC-Trauma","2027-05":"Foot & Ankle","2027-06":"Foot & Ankle"},
+  Natalia: {"2026-07":"Peds BAMC","2026-08":"Peds BAMC","2026-09":"Tumor","2026-10":"Tumor","2026-11":"SAMMC-Trauma","2026-12":"SAMMC-Trauma","2027-01":"Foot & Ankle","2027-02":"Foot & Ankle","2027-03":"Sports","2027-04":"Sports","2027-05":"SAMMC-Trauma","2027-06":"SAMMC-Trauma"},
+  Megan:   {"2026-07":"SAMMC-Trauma","2026-08":"SAMMC-Trauma","2026-09":"Peds BAMC","2026-10":"Peds BAMC","2026-11":"Tumor","2026-12":"Tumor","2027-01":"SAMMC-Trauma","2027-02":"SAMMC-Trauma","2027-03":"Foot & Ankle","2027-04":"Foot & Ankle","2027-05":"Sports","2027-06":"Sports"},
 };
 
 const ROTATION_COLORS = {
-  "Joints":"#3b82f6","Foot & Ankle":"#10b981",
+  "Tumor":"#3b82f6","Foot & Ankle":"#10b981",
   "SAMMC-Trauma":"#ef4444","Sports":"#f59e0b","Peds BAMC":"#8b5cf6"
 };
 
@@ -1221,12 +1221,12 @@ function scheduleHTML(){
 
 // ── CALL COVERAGE RULES ──────────────────────────────────────
 // Based on program call structure:
-//   Monday    → Joints service
+//   Monday    → Tumor service
 //   Tuesday   → (no fixed service rule — general pool)
 //   Wednesday → Foot & Ankle + Peds split
 //   Thursday  → (no fixed service rule — general pool)
 //   Friday    → (no fixed service rule — general pool)
-//   Saturday  → Sports + Joints split
+//   Saturday  → Sports + Tumor split
 //   Sunday    → Foot & Ankle + Peds split
 //
 // For each day we identify which residents are on the owning
@@ -1234,12 +1234,12 @@ function scheduleHTML(){
 
 const DAY_RULES = [
   { day: "Sunday",    label: "Sun", rotations: ["Peds BAMC","Foot & Ankle"], rule: "Peds + F&A split"      },
-  { day: "Monday",    label: "Mon", rotations: ["Sports","Joints"],          rule: "Sports + Joints split" },
+  { day: "Monday",    label: "Mon", rotations: ["Sports","Tumor"],          rule: "Sports + Tumor split" },
   { day: "Tuesday",   label: "Tue", rotations: ["SAMMC-Trauma"],             rule: "Trauma"                },
   { day: "Wednesday", label: "Wed", rotations: ["Peds BAMC","Foot & Ankle"], rule: "Peds + F&A split"      },
-  { day: "Thursday",  label: "Thu", rotations: ["Sports","Joints"],          rule: "Sports + Joints split" },
+  { day: "Thursday",  label: "Thu", rotations: ["Sports","Tumor"],          rule: "Sports + Tumor split" },
   { day: "Friday",    label: "Fri", rotations: ["SAMMC-Trauma"],             rule: "Trauma"                },
-  { day: "Saturday",  label: "Sat", rotations: ["Sports","Joints"],          rule: "Sports + Joints split" },
+  { day: "Saturday",  label: "Sat", rotations: ["Sports","Tumor"],          rule: "Sports + Tumor split" },
 ];
 
 // 2-month blocks
@@ -1341,7 +1341,7 @@ function coverageHTML(){
   const rulesNote = `<div style="padding:10px 12px;background:#0d1526;border:1px solid #1e293b;border-radius:8px;font-size:11px;color:#475569;line-height:1.6">
     <div style="font-weight:700;color:#64748b;margin-bottom:6px;font-size:10px;text-transform:uppercase;letter-spacing:0.08em">Call Structure Rules</div>
     <div>🟣 <strong style="color:#94a3b8">Sun / Wed</strong> — Peds + Foot &amp; Ankle split</div>
-    <div>🔵 <strong style="color:#94a3b8">Mon / Thu / Sat</strong> — Sports + Joints split</div>
+    <div>🔵 <strong style="color:#94a3b8">Mon / Thu / Sat</strong> — Sports + Tumor split</div>
     <div>🔴 <strong style="color:#94a3b8">Tue / Fri</strong> — Trauma</div>
   </div>`;
 
