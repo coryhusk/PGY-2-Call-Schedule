@@ -679,6 +679,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, update, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 // ═══════════════════════════════════════════════════════════════
 // 🔧 PASTE YOUR FIREBASE CONFIG HERE (replace the placeholder values)
@@ -984,15 +985,30 @@ function initFirebase(){
     const app = initializeApp(firebaseConfig);
     db = getDatabase(app);
     dbRef = ref(db, "callschedule/overrides");
+    const auth = getAuth(app);
+    let listening = false;
 
-    onValue(dbRef, (snap)=>{
-      overrides = snap.val() || {};
-      syncStatus = "live";
-      render();
-    }, (err)=>{
-      console.error(err);
-      syncStatus = "error";
-      render();
+    function startListening(){
+      if(listening) return;
+      listening = true;
+      onValue(dbRef, (snap)=>{
+        overrides = snap.val() || {};
+        syncStatus = "live";
+        render();
+      }, (err)=>{
+        console.error(err);
+        syncStatus = "error";
+        render();
+      });
+    }
+
+    // Sign in quietly (anonymous) so the locked-down database rules let the app in.
+    // Devices that already unlocked with the password do this on their own, with no prompt.
+    onAuthStateChanged(auth, (user)=>{ if(user) startListening(); });
+    signInAnonymously(auth).catch((err)=>{
+      // If anonymous sign-in isn't available, still try to load the schedule.
+      console.error("Anonymous sign-in failed:", err);
+      startListening();
     });
   } catch(e){
     console.error("Firebase init failed:", e);
